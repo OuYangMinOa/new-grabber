@@ -1,0 +1,29 @@
+model:
+  name: gemma-4-31b-it
+  max_output_tokens: 8192
+
+search:
+  lookback_days: 7          # 回溯幾天的新聞
+  max_evidence_queries: 4   # Phase 2 最多補強幾個佐證面向
+  max_suspicious_queries: 5 # Phase 4 老k 最多追查幾條可疑線索
+
+temperature:
+  fetch_news: 0.2           # Phase 1：搜尋新聞（越低越忠實）
+  evidence_needs: 0.3       # Phase 2：識別佐證需求
+  fetch_evidence: 0.2       # Phase 3：搜尋佐證
+  laok_analyze: 0.8         # Phase 4：老k 分析（越高越有創意）
+  laok_investigate: 0.4     # Phase 4.5：老k 追查線索
+  writer: 0.82              # Phase 5：生成口說稿
+
+script:
+  word_count_min: 5500      # 低於此值顯示黃色警告
+  word_count_max: 7500      # 高於此值顯示黃色警告
+
+output:
+  dir: output
+
+voice:
+  name: zh-CN-YunjianNeural
+  rate: +3%
+  volume: +0%
+  pitch: +5Hz
